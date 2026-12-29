@@ -10,7 +10,9 @@
 
 ## ダウンロード
 
-[Releases](https://github.com/szne/kageyu/releases) から ZIP を取得してください。中身は `tokyo.xodr` と、出典を記した `README.txt` です。
+**[最新版をダウンロード（ZIP・3.5 MB）](https://github.com/szne/kageyu/releases/latest/download/tokyo.zip)**
+
+中身は `tokyo.xodr` と、出典を記した `README.txt` です。過去の版は [Releases](https://github.com/szne/kageyu/releases) にあります。
 
 | | |
 |---|---|
@@ -62,10 +64,32 @@ for junction in root.iter("junction"):
 
 | 資料 | 用途 |
 |---|---|
-| [OpenStreetMap](https://www.openstreetmap.org/copyright) | 道路のつながり、一方通行、車線数 |
-| [国土地理院「地理院タイル（全国最新写真（シームレス））」](https://maps.gsi.go.jp/development/ichiran.html) | 航空写真に写る白線や矢印の読み取り |
-| [国土交通省 Project PLATEAU](https://www.mlit.go.jp/plateau/open-data/)（千代田区・中央区、2025年度） | 車道の幅や中央分離帯、交差点の形状 |
-| [JARTIC「交通規制情報」](https://www.jartic.or.jp/service/opendata/) | 車線ごとの進行方向や進路変更の規制 |
+| [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) | 道路のつながり、一方通行、車線数 |
+| [国土地理院「地理院タイル」](https://maps.gsi.go.jp/development/ichiran.html) | 航空写真に写る白線や矢印の読み取り |
+| [国土交通省 Project PLATEAU](https://www.mlit.go.jp/plateau/open-data/) | 車道の幅や中央分離帯、交差点の形状 |
+| [日本道路交通情報センター「交通規制情報」](https://www.jartic.or.jp/service/opendata/) | 車線ごとの進行方向や進路変更の規制 |
+
+そのまま貼れるクレジットです。
+
+```text
+道路図面：Kageyu Map 東京駅・日本橋周辺（2026-12-28）
+© OpenStreetMap contributors, Kageyu — ODbL 1.0
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+国土地理院「地理院タイル（全国最新写真（シームレス））」、国土交通省 Project PLATEAU（千代田区・中央区、2025年度）、JARTIC「交通規制情報」を加工して作成。
+```
+
+論文では、次の BibTeX を使えます。
+
+```bibtex
+@misc{kageyutokyo20261228,
+  author = {{Kageyu}},
+  title = {{Kageyu Map} 東京駅・日本橋周辺 道路図面},
+  year = {2026},
+  note = {2026-12-28, tokyo-20261228.zip, ASAM OpenDRIVE 1.9,
+          © OpenStreetMap contributors, Kageyu (ODbL 1.0)}
+}
+```
 
 ## 誤りの報告・お問い合わせ
 

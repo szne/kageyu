@@ -2,7 +2,7 @@
 
 東京駅・日本橋周辺の、車線単位の道路図面です。車線の幅、区画線、道路標示、交差点内での車線のつながりを、[ASAM OpenDRIVE](https://www.asam.net/standards/detail/opendrive/) 1.9（`.xodr`）で収録しています。
 
-*Lane-level road maps of central Tokyo in ASAM OpenDRIVE 1.9, licensed under ODbL 1.0. Experimental: some values are inferred. Do not use for navigation or driving.*
+*Lane-level road maps of central Tokyo in ASAM OpenDRIVE 1.9, licensed under ODbL 1.0. Experimental: some values are inferred. Provided as is, without warranty or liability for any damages arising from its use.*
 
 ![図面から描いた交差点](images/intersection.jpg)
 
@@ -23,7 +23,7 @@
 
 ## 使う前に
 
-- **実際の運転や経路案内には使えません。** 車線数、進行方向、車線のつながりには推定が含まれます。分析に使う交差点は、現地の状況と照らし合わせてください。
+- **データの使用によって生じた損害について、責任を負いません。** 車線数、進行方向、車線のつながりには推定が含まれます。分析に使う交差点は、現地の状況と照らし合わせてください。
 - 値の根拠は、各要素の `userData` で確かめられます。
 
 | `code` | 意味 |

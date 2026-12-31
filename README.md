@@ -1,6 +1,6 @@
 # Kageyu（勘解由）
 
-東京駅・日本橋周辺の、車線単位の道路図面です。車線の幅、区画線、道路標示、交差点内での車線のつながりを、[ASAM OpenDRIVE](https://www.asam.net/standards/detail/opendrive/) 1.9（`.xodr`）で収録しています。
+東京駅・日本橋・銀座周辺の、車線単位の道路図面です。車線の幅、区画線、道路標示、交差点内での車線のつながりを、[ASAM OpenDRIVE](https://www.asam.net/standards/detail/opendrive/) 1.9（`.xodr`）で収録しています。
 
 *Lane-level road maps of central Tokyo in ASAM OpenDRIVE 1.9, licensed under ODbL 1.0. Experimental: some values are inferred. Provided as is, without warranty or liability for any damages arising from its use.*
 
@@ -10,15 +10,20 @@
 
 ## ダウンロード
 
-**[最新版をダウンロード（ZIP・3.5 MB）](https://github.com/szne/kageyu/releases/latest/download/tokyo.zip)**
+**[最新版をダウンロード（ZIP・6.8 MB）](https://github.com/szne/kageyu/releases/latest/download/tokyo.zip)**
 
 中身は `tokyo.xodr` と、出典を記した `README.txt` です。過去の版は [Releases](https://github.com/szne/kageyu/releases) にあります。
 
+**[車線ラインをダウンロード（GeoJSON・10.3 MB・試験版）](https://github.com/szne/kageyu/releases/latest/download/tokyo-lanes.geojson)**
+
+車線ごとの中心の線とつながりです。ZIP には含まれません。[読み方](#車線ラインgeojson試験版)
+
 | | |
 |---|---|
-| 版 | 2026-12-28（β版） |
-| 範囲 | 東経139.757〜139.782度、北緯35.676〜35.690度 |
-| 件数 | `road` 4,973、`junction` 719、`laneLink` 3,424 |
+| 版 | 0.2.0 (w25e) β版 |
+| 出力した日 | 2026-12-31 |
+| 範囲 | 東経139.757〜139.782度、北緯35.668〜35.690度 |
+| 件数 | `road` 9,004、`junction` 1,314、`laneLink` 6,141 |
 | 通行 | 左側通行（`rule="LHT"`） |
 
 ## 使う前に
@@ -53,11 +58,39 @@ for junction in root.iter("junction"):
                   link.get("from"), "->", link.get("to"))
 ```
 
+## 車線ライン（GeoJSON・試験版）
+
+`tokyo-lanes.geojson` は、同じ版の図面から作った、車線ごとの中心の線です。線は12,682本で、点の順は車が進む向きです。どの線にも両端の点の番号 `from` と `to` があり、同じ番号の点で線がつながります。
+
+| 属性 | 意味 |
+|---|---|
+| `type` | `lane`（道の上）、`connector`（交差点の中）、`access`（道の途中からの出入り） |
+| `lane` | 車線の番号。`225+2` は、道225の＋の向きで、中央側から2本目 |
+| `left`、`right` | 同じ向きの隣の車線。車線変更ができるかどうかは表しません |
+| `turn`、`source` | 進む向きと、つながりの元（`manual` 人の入力、`arrow` 写真の矢印、`assumed` 仮） |
+| `from_state`、`to_state` | 端の様子。`connected`（つながる）、`lane_change`（途中で増減し、隣の車線から出入り）、`lane_only`（この車線だけつながりがない）、`map_edge`（範囲の端）、`gap`（途切れの疑い）、`dead_end`（行き止まり） |
+| `road`、`xodr_from`、`xodr_to` | `.xodr` の道の番号と、線の入口・出口での車線番号 |
+
+- 座標は経度、緯度、標高（東京湾平均海面から、m）です。
+- つながる道どうしでも、線の端が最大2mほどずれる所があります。
+- 車線の番号は、版によって変わることがあります。
+
+```python
+import json
+from collections import defaultdict
+
+lines = [f["properties"] for f in json.load(open("tokyo-lanes.geojson", encoding="utf-8"))["features"]]
+start = defaultdict(list)
+for p in lines:
+    start[p["from"]].append(p["id"])
+following = {p["id"]: start[p["to"]] for p in lines}  # その線の次に進める線
+```
+
 ## ライセンスと出典
 
-図面は [Open Database License 1.0（ODbL）](LICENSE)で提供します。利用するときは、次の出典を見える場所に入れてください。
+図面と車線ラインは [Open Database License 1.0（ODbL）](LICENSE)で提供します。利用するときは、次の出典を見える場所に入れてください。
 
-> 道路データ：Kageyu Map「東京駅・日本橋周辺」（2026-12-28版）
+> 道路データ：Kageyu Map「東京駅・日本橋・銀座周辺」（0.2.0版）
 > © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)、Kageyu ｜ [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)
 
 次の資料を加工して作成しました。
@@ -72,21 +105,21 @@ for junction in root.iter("junction"):
 そのまま貼れるクレジットです。
 
 ```text
-道路図面：Kageyu Map 東京駅・日本橋周辺（2026-12-28）
+道路図面：Kageyu Map 東京駅・日本橋・銀座周辺（0.2.0、2026-12-31）
 © OpenStreetMap contributors, Kageyu — ODbL 1.0
 https://www.openstreetmap.org/copyright
 https://opendatacommons.org/licenses/odbl/1-0/
-国土地理院「地理院タイル（全国最新写真（シームレス））」、国土交通省 Project PLATEAU（千代田区・中央区、2025年度）、JARTIC「交通規制情報」を加工して作成。
+国土地理院「地理院タイル（全国最新写真（シームレス））」、国土交通省 Project PLATEAU（千代田区・中央区・港区、2025年度）、JARTIC「交通規制情報」を加工して作成。
 ```
 
 論文では、次の BibTeX を使えます。
 
 ```bibtex
-@misc{kageyutokyo20261228,
+@misc{kageyutokyo0.2.0,
   author = {{Kageyu}},
-  title = {{Kageyu Map} 東京駅・日本橋周辺 道路図面},
+  title = {{Kageyu Map} 東京駅・日本橋・銀座周辺 道路図面},
   year = {2026},
-  note = {2026-12-28, tokyo-20261228.zip, ASAM OpenDRIVE 1.9,
+  note = {2026-12-31, tokyo-0.2.0.zip, ASAM OpenDRIVE 1.9,
           © OpenStreetMap contributors, Kageyu (ODbL 1.0)}
 }
 ```

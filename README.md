@@ -10,7 +10,7 @@
 
 ## ダウンロード
 
-**[最新版をダウンロード（ZIP・6.8 MB）](https://github.com/szne/kageyu/releases/latest/download/tokyo.zip)**
+**[最新版をダウンロード（ZIP・6.5 MB）](https://github.com/szne/kageyu/releases/latest/download/tokyo.zip)**
 
 中身は `tokyo.xodr` と、出典を記した `README.txt` です。過去の版は [Releases](https://github.com/szne/kageyu/releases) にあります。
 
@@ -20,10 +20,10 @@
 
 | | |
 |---|---|
-| 版 | 0.2.0 (w25e) β版 |
-| 出力した日 | 2026-12-31 |
+| 版 | 0.2.1 (w26c) β版 |
+| 出力した日 | 2027-01-01 |
 | 範囲 | 東経139.757〜139.782度、北緯35.668〜35.690度 |
-| 件数 | `road` 9,004、`junction` 1,314、`laneLink` 6,141 |
+| 件数 | `road` 8,972、`junction` 1,314、`laneLink` 6,112 |
 | 通行 | 左側通行（`rule="LHT"`） |
 
 ## 使う前に
@@ -60,7 +60,7 @@ for junction in root.iter("junction"):
 
 ## 車線ライン（GeoJSON・試験版）
 
-`tokyo-lanes.geojson` は、同じ版の図面から作った、車線ごとの中心の線です。線は12,682本で、点の順は車が進む向きです。どの線にも両端の点の番号 `from` と `to` があり、同じ番号の点で線がつながります。
+`tokyo-lanes.geojson` は、同じ版の図面から作った、車線ごとの中心の線です。線は12,544本で、点の順は車が進む向きです。どの線にも両端の点の番号 `from` と `to` があり、同じ番号の点で線がつながります。
 
 | 属性 | 意味 |
 |---|---|
@@ -90,7 +90,7 @@ following = {p["id"]: start[p["to"]] for p in lines}  # その線の次に進め
 
 図面と車線ラインは [Open Database License 1.0（ODbL）](LICENSE)で提供します。利用するときは、次の出典を見える場所に入れてください。
 
-> 道路データ：Kageyu Map「東京駅・日本橋・銀座周辺」（0.2.0版）
+> 道路データ：Kageyu Map「東京駅・日本橋・銀座周辺」（0.2.1版）
 > © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)、Kageyu ｜ [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)
 
 次の資料を加工して作成しました。
@@ -105,7 +105,7 @@ following = {p["id"]: start[p["to"]] for p in lines}  # その線の次に進め
 そのまま貼れるクレジットです。
 
 ```text
-道路図面：Kageyu Map 東京駅・日本橋・銀座周辺（0.2.0、2026-12-31）
+道路図面：Kageyu Map 東京駅・日本橋・銀座周辺（0.2.1、2027-01-01）
 © OpenStreetMap contributors, Kageyu — ODbL 1.0
 https://www.openstreetmap.org/copyright
 https://opendatacommons.org/licenses/odbl/1-0/
@@ -115,11 +115,11 @@ https://opendatacommons.org/licenses/odbl/1-0/
 論文では、次の BibTeX を使えます。
 
 ```bibtex
-@misc{kageyutokyo0.2.0,
+@misc{kageyutokyo0.2.1,
   author = {{Kageyu}},
   title = {{Kageyu Map} 東京駅・日本橋・銀座周辺 道路図面},
-  year = {2026},
-  note = {2026-12-31, tokyo-0.2.0.zip, ASAM OpenDRIVE 1.9,
+  year = {2027},
+  note = {2027-01-01, tokyo-0.2.1.zip, ASAM OpenDRIVE 1.9,
           © OpenStreetMap contributors, Kageyu (ODbL 1.0)}
 }
 ```

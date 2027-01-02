@@ -10,20 +10,20 @@
 
 ## ダウンロード
 
-**[最新版をダウンロード（ZIP・6.5 MB）](https://github.com/szne/kageyu/releases/latest/download/tokyo.zip)**
+**[最新版をダウンロード（ZIP・6.8 MB）](https://github.com/szne/kageyu/releases/latest/download/tokyo.zip)**
 
 中身は `tokyo.xodr` と、出典を記した `README.txt` です。過去の版は [Releases](https://github.com/szne/kageyu/releases) にあります。
 
-**[車線ラインをダウンロード（GeoJSON・10.1 MB・試験版）](https://github.com/szne/kageyu/releases/latest/download/tokyo-lanes.geojson)**
+**[車線ラインをダウンロード（GeoJSON・10.2 MB・試験版）](https://github.com/szne/kageyu/releases/latest/download/tokyo-lanes.geojson)**
 
 車線ごとの中心の線とつながりです。ZIP には含まれません。[読み方](#車線ラインgeojson試験版)
 
 | | |
 |---|---|
-| 版 | 0.2.7 (w26i) β版 |
-| 出力した日 | 2027-01-01 |
+| 版 | 0.2.8 (26) ベータ版 |
+| 出力した日 | 2027-01-02 |
 | 範囲 | 東経139.757〜139.782度、北緯35.668〜35.690度 |
-| 件数 | `road` 8,918、`junction` 1,315、`laneLink` 6,058 |
+| 件数 | `road` 8,900、`junction` 1,315、`laneLink` 6,040 |
 | 通行 | 左側通行（`rule="LHT"`） |
 
 ## 使う前に
@@ -60,7 +60,7 @@ for junction in root.iter("junction"):
 
 ## 車線ライン（GeoJSON・試験版）
 
-`tokyo-lanes.geojson` は、同じ版の図面から作った、車線ごとの中心の線です。線は12,394本で、点の順は車が進む向きです。どの線にも両端の点の番号 `from` と `to` があり、同じ番号の点で線がつながります。
+`tokyo-lanes.geojson` は、同じ版の図面から作った、車線ごとの中心の線です。線は12,378本で、点の順は車が進む向きです。どの線にも両端の点の番号 `from` と `to` があり、同じ番号の点で線がつながります。
 
 | 属性 | 意味 |
 |---|---|
@@ -90,7 +90,7 @@ following = {p["id"]: start[p["to"]] for p in lines}  # その線の次に進め
 
 図面と車線ラインは [Open Database License 1.0（ODbL）](LICENSE)で提供します。利用するときは、次の出典を見える場所に入れてください。
 
-> 道路データ：Kageyu Map「東京駅・日本橋・銀座周辺」（0.2.7版）
+> 道路データ：Kageyu Map「東京駅・日本橋・銀座周辺」（0.2.8版）
 > © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)、Kageyu ｜ [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)
 
 次の資料を加工して作成しました。
@@ -98,28 +98,28 @@ following = {p["id"]: start[p["to"]] for p in lines}  # その線の次に進め
 | 資料 | 用途 |
 |---|---|
 | [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) | 道路のつながり、一方通行、車線数 |
-| [国土地理院「地理院タイル」](https://maps.gsi.go.jp/development/ichiran.html) | 航空写真に写る白線や矢印の読み取り |
+| [国土地理院「地理院タイル」](https://maps.gsi.go.jp/development/ichiran.html) | 航空写真に写る白線や矢印の読み取り、一部の通路の高さ |
 | [国土交通省 Project PLATEAU](https://www.mlit.go.jp/plateau/open-data/) | 車道の幅や中央分離帯、交差点の形状 |
 | [日本道路交通情報センター「交通規制情報」](https://www.jartic.or.jp/service/opendata/) | 車線ごとの進行方向や進路変更の規制 |
 
 そのまま貼れるクレジットです。
 
 ```text
-道路図面：Kageyu Map 東京駅・日本橋・銀座周辺（0.2.7、2027-01-01）
+道路図面：Kageyu Map 東京駅・日本橋・銀座周辺（0.2.8、2027-01-02）
 © OpenStreetMap contributors, Kageyu — ODbL 1.0
 https://www.openstreetmap.org/copyright
 https://opendatacommons.org/licenses/odbl/1-0/
-国土地理院「地理院タイル（全国最新写真（シームレス））」、国土交通省 Project PLATEAU（千代田区・中央区・港区、2025年度）、JARTIC「交通規制情報」を加工して作成。
+国土地理院「地理院タイル（全国最新写真（シームレス）、標高タイル（基盤地図情報数値標高モデル））」、国土交通省 Project PLATEAU（千代田区・中央区・港区、2025年度）、JARTIC「交通規制情報」を加工して作成。
 ```
 
 論文では、次の BibTeX を使えます。
 
 ```bibtex
-@misc{kageyutokyo0.2.7,
+@misc{kageyutokyo0.2.8,
   author = {{Kageyu}},
   title = {{Kageyu Map} 東京駅・日本橋・銀座周辺 道路図面},
   year = {2027},
-  note = {2027-01-01, tokyo-0.2.7.zip, ASAM OpenDRIVE 1.9,
+  note = {2027-01-02, tokyo-0.2.8.zip, ASAM OpenDRIVE 1.9,
           © OpenStreetMap contributors, Kageyu (ODbL 1.0)}
 }
 ```
